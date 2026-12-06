@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="KU Student Algebra Seminar: upcoming talks, abstracts, lecture notes, and academic-year archives.">
+
 <title>KU Student Algebra Seminar | Soumyadeep Misra</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -592,6 +592,8 @@ body.modal-open {
 
 </style>
 
+<!-- MathJax -->
+
 <script>
 window.MathJax = {
   tex: {
@@ -733,15 +735,12 @@ window.MathJax = {
 
           <div class="academic-year-header">
 
-            <span class="tag">Upcoming Talks</span>
+            <span class="tag">Spring 2027</span>
 
             <h2>Upcoming Talks</h2>
 
-            <p>
-              Scheduled speakers for the Fall 2026
-              KU Student Algebra Seminar. Talk titles,
-              abstracts, and lecture materials will be
-              added as they become available.
+            <p id="upcoming-description">
+              We'll announce the Spring 2027 seminar schedule soon.
             </p>
 
           </div>
@@ -791,7 +790,7 @@ window.MathJax = {
               </span>
 
               <span class="year-card-description">
-                Completed Fall 2026 talks, abstracts,
+                Completed 2026/27 talks, abstracts,
                 references, and lecture notes.
               </span>
 
@@ -871,7 +870,7 @@ window.MathJax = {
             <h2>2026/27 Academic Year Talks</h2>
 
             <p>
-              Completed Fall 2026 talks, including abstracts,
+              Completed 2026/27 talks, including abstracts,
               references, and available lecture notes.
             </p>
 
@@ -1101,11 +1100,25 @@ window.MathJax = {
 const talks = [
 
   /* =======================================================
-     UPCOMING TALKS
+     UPCOMING TALKS — SPRING 2027
+
+     New upcoming talks can be added here with:
+     group: 'upcoming'
+     term: 'spring'
+     year: 2027
+
+     The announcement message will update automatically.
      ======================================================= */
 
+
+  /* =======================================================
+     2026/27 ACADEMIC YEAR
+     ======================================================= */
+
+  // DECEMBER 2 — AGILAN AMIRTHALINGAM
+
   {
-    group: 'upcoming',
+    group: 'current',
     term: 'fall',
     date: 'December 2',
     title: 'Nilpotents and geometry',
@@ -1114,93 +1127,21 @@ const talks = [
     url: 'https://mathematics.ku.edu/people/agilan-amirthalingam'
   },
 
-  /* =======================================================
-     2026/27 ACADEMIC YEAR
-     ======================================================= */
+  // NOVEMBER 18 — CHRIS WONG
 
   {
     group: 'current',
     term: 'fall',
-    date: 'September 16',
-    title: '(F-) Jumping Numbers Can Be Indiscrete and Irrational',
-    speaker: 'Dr. Rahul Ajit',
-    url: 'https://mathematics.ku.edu/people/rahul-ajit',
+    date: 'November 18',
+    title: 'Toric Face Rings',
+    speaker: 'Chris Wong',
     affiliation: 'University of Kansas',
-    abstract: 'After introducing the protagonists (multiplier and test ideals, MMP, and F-singularities), I will explore how they are “tightly” connected with each other, even though they belong to seemingly different worlds. I will end the story by answering two questions asked by many experts in both fields.',
-    pdf: 'https://arxiv.org/pdf/2605.26354'
+    url: 'https://sites.google.com/view/christopher-yan-kit-wong/home',
+    abstract: 'In this talk we will discuss combinatorial problems that motivated toric face rings. We will then discuss basic properties of toric face rings and how they generalize other rings we see in combinatorial algebra.',
+    pdf: 'assets/files/Toric_Face_Rings_Christopher_Wong_KU_SAS_compact.pdf'
   },
 
-  {
-    group: 'current',
-    term: 'fall',
-    date: 'September 23',
-    title: 'Conductor of a ring',
-    speaker: 'Sreehari Suresh Babu',
-    url: 'https://sreehari183.github.io/',
-    affiliation: 'University of Kansas',
-    abstract: 'This talk introduced the conductor of a ring and some of its basic properties. It then discussed the connection between the conductor, integral closure, and normalization. The talk concluded with the one-dimensional Cohen–Macaulay case, including invariants such as the length of $\\overline{R}/R$, which give a way to measure how far a ring is from being integrally closed.',
-    pdf: 'assets/files/SwansonHuneke.pdf#page=257',
-    open: 'assets/files/SwansonHuneke.pdf#page=257',
-    reference: 'Chapter 12, “The conductor,” of Swanson–Huneke, Integral Closure of Ideals, Rings, and Modules.'
-  },
-
-  {
-    group: 'current',
-    term: 'fall',
-    date: 'October 7',
-    title: 'Regularity under Integral Closure and the Kuronya-Pintye Conjecture',
-    speaker: 'Soumyadeep Misra',
-    url: 'https://misrasoumyadeep.github.io',
-    affiliation: 'University of Kansas',
-    abstract: 'We will discuss the behavior of Castelnuovo–Mumford regularity under integral closure. In particular, we present a counterexample to a conjecture showing that integral closure can increase regularity, together with related positive results in low dimension.',
-    pdf: 'https://arxiv.org/pdf/2605.13879',
-    open: 'https://arxiv.org/abs/2605.13879',
-    reference: 'Soumyadeep Misra · arXiv:2605.13879'
-  },
-
-  {
-    group: 'current',
-    term: 'fall',
-    date: 'October 14',
-    title: 'The Directions Determined by n Points in Space',
-    speaker: 'Andrés Molina',
-    url: 'https://andmol20.github.io/',
-    affiliation: 'University of Kansas',
-    abstract: 'Let G=(V,E) be a finite, undirected graph. A picture of G is an arrangement of points and lines in space (for instance, d-dimensional affine or projective space over a field K) that represent the vertices and edges of G, in that they obey containment constraints corresponding to the vertex-edge incidence relations in G. We are interested in the algebraic relations that determine the variety of all such pictures. The theory was introduced by J. Martin, which focused exclusively on the case d=2. The case of higher-dimensional pictures was considered by Enkosky . We continue in this last direction, focusing on the complete graph and on pictures where vertices do not coincide, using what is already known from the 2-dimensional case to come up with explicit algebraic relations with combinatorial meaning. This is a joint work with my advisor, Jeremy Martin. This talk will have more emphasis on the algebraic question it implies about the ideals defined by these relations.',
-    references: [
-      {
-        label: 'Reference 1 — arXiv:math/0302089',
-        url: 'https://arxiv.org/abs/math/0302089'
-      },
-      {
-        label: 'Reference 2 — slopes.pdf',
-        url: 'https://jeremymartinmath.github.io/papers/slopes.pdf'
-      }
-    ]
-  },
-
-  {
-    group: 'current',
-    term: 'fall',
-    date: 'October 21',
-    title: 'Reduction modulo p',
-    speaker: 'Ryan Hunter',
-    url: 'https://ryanehunter.github.io/',
-    affiliation: 'University of Kansas',
-    abstract: 'Many problems in modern commutative algebra stem from questions about geometric objects in C^n (or, P^n_C). Surprisingly, many of these questions may be answered by replacing the complex numbers with a field of positive characteristic p>0. We will discuss examples of this phenomena that everyone has seen before, and also some that are hopefully new. If time allows, we will discuss applications of this idea to the study of singularities.',
-    pdf: 'assets/files/Ryan_s_Talk.pdf'
-  },
-
-  {
-    group: 'current',
-    term: 'fall',
-    date: 'October 28',
-    title: 'Hilbert-Kunz Multiplicity and F-Signature',
-    speaker: 'David Carlip',
-    affiliation: 'University of Kansas',
-    url: 'https://mathematics.ku.edu/people/david-carlip',
-    abstract: "The Frobenius map allows us to study singularities in rings of positive characteristic in a number of ways. Two such ways are Hilbert-Kunz multiplicity and F-signature, each of which can be thought of as measuring the 'badness' of a singularity, in particular by measuring the failure of the Frobenius pullback to be free. We will build intuition about these statistics by seeing multiple ways to define each of them, and investigating in what ways they are analogous to each other and in what ways they differ."
-  },
+  // NOVEMBER 11 — ANUSREE VELLATHUM PADATH
 
   {
     group: 'current',
@@ -1236,16 +1177,100 @@ const talks = [
     pdf: 'assets/files/SAS%20talk%2079.pdf'
   },
 
+  // OCTOBER 28 — DAVID CARLIP
+
   {
     group: 'current',
     term: 'fall',
-    date: 'November 18',
-    title: 'Toric Face Rings',
-    speaker: 'Chris Wong',
+    date: 'October 28',
+    title: 'Hilbert-Kunz Multiplicity and F-Signature',
+    speaker: 'David Carlip',
     affiliation: 'University of Kansas',
-    url: 'https://sites.google.com/view/christopher-yan-kit-wong/home',
-    abstract: 'In this talk we will discuss combinatorial problems that motivated toric face rings. We will then discuss basic properties of toric face rings and how they generalize other rings we see in combinatorial algebra.',
-    pdf: 'assets/files/Toric_Face_Rings_Christopher_Wong_KU_SAS_compact.pdf'
+    url: 'https://mathematics.ku.edu/people/david-carlip',
+    abstract: "The Frobenius map allows us to study singularities in rings of positive characteristic in a number of ways. Two such ways are Hilbert-Kunz multiplicity and F-signature, each of which can be thought of as measuring the 'badness' of a singularity, in particular by measuring the failure of the Frobenius pullback to be free. We will build intuition about these statistics by seeing multiple ways to define each of them, and investigating in what ways they are analogous to each other and in what ways they differ."
+  },
+
+  // OCTOBER 21 — RYAN HUNTER
+
+  {
+    group: 'current',
+    term: 'fall',
+    date: 'October 21',
+    title: 'Reduction modulo p',
+    speaker: 'Ryan Hunter',
+    url: 'https://ryanehunter.github.io/',
+    affiliation: 'University of Kansas',
+    abstract: 'Many problems in modern commutative algebra stem from questions about geometric objects in C^n (or, P^n_C). Surprisingly, many of these questions may be answered by replacing the complex numbers with a field of positive characteristic p>0. We will discuss examples of this phenomena that everyone has seen before, and also some that are hopefully new. If time allows, we will discuss applications of this idea to the study of singularities.',
+    pdf: 'assets/files/Ryan_s_Talk.pdf'
+  },
+
+  // OCTOBER 14 — ANDRÉS MOLINA
+
+  {
+    group: 'current',
+    term: 'fall',
+    date: 'October 14',
+    title: 'The Directions Determined by n Points in Space',
+    speaker: 'Andrés Molina',
+    url: 'https://andmol20.github.io/',
+    affiliation: 'University of Kansas',
+    abstract: 'Let G=(V,E) be a finite, undirected graph. A picture of G is an arrangement of points and lines in space (for instance, d-dimensional affine or projective space over a field K) that represent the vertices and edges of G, in that they obey containment constraints corresponding to the vertex-edge incidence relations in G. We are interested in the algebraic relations that determine the variety of all such pictures. The theory was introduced by J. Martin, which focused exclusively on the case d=2. The case of higher-dimensional pictures was considered by Enkosky . We continue in this last direction, focusing on the complete graph and on pictures where vertices do not coincide, using what is already known from the 2-dimensional case to come up with explicit algebraic relations with combinatorial meaning. This is a joint work with my advisor, Jeremy Martin. This talk will have more emphasis on the algebraic question it implies about the ideals defined by these relations.',
+    references: [
+      {
+        label: 'Reference 1 — arXiv:math/0302089',
+        url: 'https://arxiv.org/abs/math/0302089'
+      },
+      {
+        label: 'Reference 2 — slopes.pdf',
+        url: 'https://jeremymartinmath.github.io/papers/slopes.pdf'
+      }
+    ]
+  },
+
+  // OCTOBER 7 — SOUMYADEEP MISRA
+
+  {
+    group: 'current',
+    term: 'fall',
+    date: 'October 7',
+    title: 'Regularity under Integral Closure and the Kuronya-Pintye Conjecture',
+    speaker: 'Soumyadeep Misra',
+    url: 'https://misrasoumyadeep.github.io',
+    affiliation: 'University of Kansas',
+    abstract: 'We will discuss the behavior of Castelnuovo–Mumford regularity under integral closure. In particular, we present a counterexample to a conjecture showing that integral closure can increase regularity, together with related positive results in low dimension.',
+    pdf: 'https://arxiv.org/pdf/2605.13879',
+    open: 'https://arxiv.org/abs/2605.13879',
+    reference: 'Soumyadeep Misra · arXiv:2605.13879'
+  },
+
+  // SEPTEMBER 23 — SREEHARI SURESH BABU
+
+  {
+    group: 'current',
+    term: 'fall',
+    date: 'September 23',
+    title: 'Conductor of a ring',
+    speaker: 'Sreehari Suresh Babu',
+    url: 'https://sreehari183.github.io/',
+    affiliation: 'University of Kansas',
+    abstract: 'This talk introduced the conductor of a ring and some of its basic properties. It then discussed the connection between the conductor, integral closure, and normalization. The talk concluded with the one-dimensional Cohen–Macaulay case, including invariants such as the length of $\\overline{R}/R$, which give a way to measure how far a ring is from being integrally closed.',
+    pdf: 'assets/files/SwansonHuneke.pdf#page=257',
+    open: 'assets/files/SwansonHuneke.pdf#page=257',
+    reference: 'Chapter 12, “The conductor,” of Swanson–Huneke, Integral Closure of Ideals, Rings, and Modules.'
+  },
+
+  // SEPTEMBER 16 — DR. RAHUL AJIT
+
+  {
+    group: 'current',
+    term: 'fall',
+    date: 'September 16',
+    title: '(F-) Jumping Numbers Can Be Indiscrete and Irrational',
+    speaker: 'Dr. Rahul Ajit',
+    url: 'https://mathematics.ku.edu/people/rahul-ajit',
+    affiliation: 'University of Kansas',
+    abstract: 'After introducing the protagonists (multiplier and test ideals, MMP, and F-singularities), I will explore how they are “tightly” connected with each other, even though they belong to seemingly different worlds. I will end the story by answering two questions asked by many experts in both fields.',
+    pdf: 'https://arxiv.org/pdf/2605.26354'
   },
 
   /* =======================================================
@@ -1255,64 +1280,10 @@ const talks = [
   {
     group: 'past',
     term: 'spring',
-    date: 'February 11',
-    title: 'Kunz Polyhedra',
-    speaker: 'Chris Wong',
-    url: 'https://sites.google.com/view/christopher-yan-kit-wong/home'
-  },
-
-  {
-    group: 'past',
-    term: 'spring',
-    date: 'February 18',
-    title: 'Does AI Truly Understand Algebraic Varieties?',
+    date: 'April 29',
+    title: 'Prismatic Cohomology in Characteristic 0 and Characteristic p: An Introduction, II',
     speaker: 'Lei Yu',
     url: 'https://www.math.purdue.edu/people/grad/index.html?student=yu1741'
-  },
-
-  {
-    group: 'past',
-    term: 'spring',
-    date: 'February 25',
-    title: 'Gorenstein Rings in Context',
-    speaker: 'Ryan Hunter',
-    url: 'https://ryanehunter.github.io'
-  },
-
-  {
-    group: 'past',
-    term: 'spring',
-    date: 'March 11',
-    title: 'The Projective Dimension of Three-Generated Ideals',
-    speaker: 'Sreehari Suresh Babu',
-    url: 'https://sreehari183.github.io'
-  },
-
-  {
-    group: 'past',
-    term: 'spring',
-    date: 'March 25',
-    title: 'Componentwise Linear Ideals and the Herzog-Hibi-Ohsugi Conjecture',
-    speaker: 'Soumyadeep Misra',
-    url: 'https://misrasoumyadeep.github.io'
-  },
-
-  {
-    group: 'past',
-    term: 'spring',
-    date: 'April 1',
-    title: 'An Introduction to Symbolic Powers and the Containment Problem',
-    speaker: 'David Carlip',
-    url: 'https://mathematics.ku.edu/people/david-carlip'
-  },
-
-  {
-    group: 'past',
-    term: 'spring',
-    date: 'April 8',
-    title: 'Piecewise Polynomials on Simplicial Fans and Stanley-Reisner Rings',
-    speaker: 'Andrés Molina',
-    url: 'https://andmol20.github.io'
   },
 
   {
@@ -1327,10 +1298,64 @@ const talks = [
   {
     group: 'past',
     term: 'spring',
-    date: 'April 29',
-    title: 'Prismatic Cohomology in Characteristic 0 and Characteristic p: An Introduction, II',
+    date: 'April 8',
+    title: 'Piecewise Polynomials on Simplicial Fans and Stanley-Reisner Rings',
+    speaker: 'Andrés Molina',
+    url: 'https://andmol20.github.io'
+  },
+
+  {
+    group: 'past',
+    term: 'spring',
+    date: 'April 1',
+    title: 'An Introduction to Symbolic Powers and the Containment Problem',
+    speaker: 'David Carlip',
+    url: 'https://mathematics.ku.edu/people/david-carlip'
+  },
+
+  {
+    group: 'past',
+    term: 'spring',
+    date: 'March 25',
+    title: 'Componentwise Linear Ideals and the Herzog-Hibi-Ohsugi Conjecture',
+    speaker: 'Soumyadeep Misra',
+    url: 'https://misrasoumyadeep.github.io'
+  },
+
+  {
+    group: 'past',
+    term: 'spring',
+    date: 'March 11',
+    title: 'The Projective Dimension of Three-Generated Ideals',
+    speaker: 'Sreehari Suresh Babu',
+    url: 'https://sreehari183.github.io'
+  },
+
+  {
+    group: 'past',
+    term: 'spring',
+    date: 'February 25',
+    title: 'Gorenstein Rings in Context',
+    speaker: 'Ryan Hunter',
+    url: 'https://ryanehunter.github.io'
+  },
+
+  {
+    group: 'past',
+    term: 'spring',
+    date: 'February 18',
+    title: 'Does AI Truly Understand Algebraic Varieties?',
     speaker: 'Lei Yu',
     url: 'https://www.math.purdue.edu/people/grad/index.html?student=yu1741'
+  },
+
+  {
+    group: 'past',
+    term: 'spring',
+    date: 'February 11',
+    title: 'Kunz Polyhedra',
+    speaker: 'Chris Wong',
+    url: 'https://sites.google.com/view/christopher-yan-kit-wong/home'
   }
 
 ];
@@ -1355,7 +1380,12 @@ const containerIds = {
 };
 
 /* =========================================================
-   NEWEST-FIRST SORTING FOR BOTH ARCHIVES
+   CHRONOLOGICAL SORTING
+
+   Upcoming talks retain their entered order.
+
+   Both archives display the newest talks first.
+   Spring 2027 talks will correctly appear above Fall 2026.
    ========================================================= */
 
 const MONTH_ORDER = {
@@ -1373,11 +1403,27 @@ const MONTH_ORDER = {
   December: 12
 };
 
+function talkYear(t) {
+
+  if (t.year) return t.year;
+
+  if (t.group === 'past') {
+    return t.term === 'fall' ? 2025 : 2026;
+  }
+
+  return t.term === 'fall' ? 2026 : 2027;
+
+}
+
 function talkDateOrder(t) {
 
-  const [month,day] = t.date.split(' ');
+  const [month,day] = t.date.trim().split(/\s+/);
 
-  return MONTH_ORDER[month] * 100 + Number(day);
+  return (
+    talkYear(t) * 10000 +
+    MONTH_ORDER[month] * 100 +
+    Number(day)
+  );
 
 }
 
@@ -1392,6 +1438,17 @@ const orderedTalks = [
   )
 
 ];
+
+/* =========================================================
+   UPCOMING SCHEDULE MESSAGE
+   ========================================================= */
+
+if (talks.some(t => t.group === 'upcoming')) {
+
+  document.getElementById('upcoming-description').textContent =
+    'Scheduled speakers for the Spring 2027 KU Student Algebra Seminar.';
+
+}
 
 /* =========================================================
    CREATE SEMINAR CARDS
@@ -1422,7 +1479,7 @@ for (const t of orderedTalks) {
       </span>
 
       <span class="seminar-year">
-        ${t.term === 'fall' ? 'Fall' : 'Spring'} 2026
+        ${t.term === 'fall' ? 'Fall' : 'Spring'} ${talkYear(t)}
       </span>
 
     </div>
@@ -1454,6 +1511,8 @@ for (const t of orderedTalks) {
 
     actions.className = 'talk-actions';
 
+    /* Abstract button */
+
     if (t.abstract || t.abstractHTML) {
 
       const button = document.createElement('button');
@@ -1473,6 +1532,8 @@ for (const t of orderedTalks) {
 
     }
 
+    /* Lecture notes button */
+
     if (t.pdf) {
 
       const button = document.createElement('button');
@@ -1491,6 +1552,8 @@ for (const t of orderedTalks) {
       actions.append(button);
 
     }
+
+    /* References button */
 
     if (t.references?.length) {
 
