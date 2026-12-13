@@ -27,6 +27,8 @@
 
   <style>
 
+    /* Workshop information */
+
     .workshop-title-link {
       color: inherit;
       font: inherit;
@@ -43,6 +45,7 @@
       flex-wrap: wrap;
       gap: .6rem 1.6rem;
       margin-top: 1.2rem;
+      margin-bottom: 1.2rem;
     }
 
     .workshop-detail {
@@ -54,9 +57,48 @@
       font-weight: 700;
     }
 
+    /* Lecture series cards */
+
+    .lecture-series-grid {
+      align-items: start;
+    }
+
+    .lecture-series-grid .content-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition:
+        transform .18s,
+        box-shadow .18s,
+        border-color .18s;
+    }
+
+    .lecture-series-grid .content-card:hover {
+      transform: translateY(-3px);
+      border-color: #d2c7b8;
+      box-shadow: 0 18px 40px rgba(30,37,45,.08);
+    }
+
+    .lecture-series-grid .content-card h3 {
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
     .lecture-speaker {
       font-weight: 650;
-      margin-bottom: .25rem;
+      margin-bottom: .2rem;
+      color: var(--ink,#1e252d);
+    }
+
+    .speaker-link {
+      color: var(--accent,#244d3f);
+      font-weight: 650;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .speaker-link:hover {
       color: var(--ink,#1e252d);
     }
 
@@ -66,29 +108,107 @@
       margin-bottom: 1rem;
     }
 
-    .lecture-description {
-      font-size: .94rem;
-      line-height: 1.65;
+    /* Expandable abstracts */
+
+    .lecture-abstract {
+      width: 100%;
+      margin-top: .6rem;
+      margin-bottom: .7rem;
     }
+
+    .lecture-abstract summary {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .55rem .95rem;
+      border: 1px solid var(--accent,#244d3f);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--accent,#244d3f);
+      font-family: inherit;
+      font-size: .84rem;
+      font-weight: 750;
+      cursor: pointer;
+      list-style: none;
+      transition:
+        background .18s,
+        color .18s;
+    }
+
+    .lecture-abstract summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .lecture-abstract summary::before {
+      content: "+";
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .lecture-abstract[open] summary::before {
+      content: "−";
+    }
+
+    .lecture-abstract summary:hover,
+    .lecture-abstract summary:focus-visible {
+      background: var(--accent,#244d3f);
+      color: white;
+    }
+
+    .lecture-abstract[open] summary {
+      background: #edf3ef;
+    }
+
+    .lecture-abstract[open] summary:hover {
+      background: var(--accent,#244d3f);
+      color: white;
+    }
+
+    .abstract-content {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line,#e5ded2);
+      font-size: .94rem;
+      line-height: 1.75;
+      color: #3f4852;
+    }
+
+    .abstract-content p {
+      margin: 0 0 .9rem;
+    }
+
+    .abstract-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Lecture notes availability */
 
     .lecture-status {
       display: block;
-      margin-top: 1.1rem;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 1rem;
       padding-top: .85rem;
       border-top: 1px solid var(--line,#e5ded2);
       color: var(--muted,#666);
       font-size: .85rem;
       font-style: italic;
+      line-height: 1.5;
     }
 
-    .lecture-series-grid .content-card {
-      display: flex;
-      flex-direction: column;
+    .lecture-pdf-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      margin-top: 1rem;
+      color: var(--accent,#244d3f);
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    .lecture-series-grid .lecture-description {
-      flex: 1;
-    }
+    /* Responsive layout */
 
     @media(max-width:600px) {
 
@@ -97,9 +217,25 @@
         gap: .35rem;
       }
 
+      .abstract-content {
+        font-size: .92rem;
+        line-height: 1.7;
+      }
+
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .lecture-series-grid .content-card,
+      .lecture-abstract summary {
+        transition: none;
+      }
+
     }
 
   </style>
+
+  <!-- MathJax -->
 
   <script>
 
@@ -135,8 +271,13 @@
     <div class="shell navbar">
 
       <a class="brand" href="index.html">
+
         Soumyadeep Misra
-        <small>Mathematics · University of Kansas</small>
+
+        <small>
+          Mathematics · University of Kansas
+        </small>
+
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -246,6 +387,7 @@
         <h1>
 
           NCMW –
+
           <a
             class="workshop-title-link"
             href="https://www.atmschools.org/school/2026/NCMW/rdca"
@@ -260,13 +402,19 @@
         <div class="workshop-details">
 
           <span class="workshop-detail">
+
             <strong>Venue:</strong>
+
             IIT Madras, Chennai
+
           </span>
 
           <span class="workshop-detail">
+
             <strong>Dates:</strong>
+
             December 9–14, 2026
+
           </span>
 
         </div>
@@ -274,10 +422,11 @@
         <p>
           Lecture notes from the five main lecture series
           at the National Centre for Mathematics workshop
-          on recent developments in commutative algebra.
+          on Recent Developments in Commutative Algebra.
         </p>
 
         <p>
+
           <a
             class="text-link"
             href="https://www.atmschools.org/school/2026/NCMW/rdca"
@@ -286,6 +435,7 @@
           >
             Official workshop website
           </a>
+
         </p>
 
       </div>
@@ -302,13 +452,19 @@
         ← Back to all notes
       </a>
 
-      <h2 class="section-title" style="margin-top:2rem;">
+      <h2
+        class="section-title"
+        style="margin-top:2rem;"
+      >
         Lecture Series
       </h2>
 
       <p style="margin-top:.6rem;color:var(--muted,#666);">
+
         The lecture notes are currently being prepared
-        and will be uploaded very soon.
+        and will be uploaded very soon. The abstracts
+        below are taken from the official workshop schedule.
+
       </p>
 
       <div
@@ -332,21 +488,70 @@
           </h3>
 
           <p class="lecture-speaker">
-            Giulio Caviglia
+
+            <a
+              class="speaker-link"
+              href="https://www.math.purdue.edu/~gcavigli/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Giulio Caviglia
+            </a>
+
           </p>
 
           <p class="lecture-affiliation">
             Purdue University
           </p>
 
-          <p class="lecture-description">
-            Castelnuovo–Mumford regularity as a fundamental
-            invariant in commutative algebra, with emphasis
-            on its significance, bounds, and open problems.
-          </p>
+          <details class="lecture-abstract">
+
+            <summary>
+              Abstract
+            </summary>
+
+            <div class="abstract-content">
+
+              <p>
+                Castelnuovo–Mumford regularity is a central
+                invariant in commutative algebra and algebraic
+                geometry, measuring the complexity of a graded
+                module through the shifts in its minimal free
+                resolution. Its importance is underscored by
+                two major recent developments: the resolution
+                of Stillman’s Conjecture by Ananyan and Hochster,
+                and the disproof of the Eisenbud–Goto Conjecture
+                by McCullough and Peeva.
+              </p>
+
+              <p>
+                Both results, rather than settling questions
+                about regularity itself, reveal how fundamental
+                this invariant is to the field. They leave open
+                what may be the central remaining problems:
+                does a double-exponential bound on the regularity
+                of homogeneous ideals exist in terms of the
+                degrees of their generators alone (independent
+                of the number of variables)? And does an
+                analogous bound hold for prime ideals in terms
+                of their multiplicity?
+              </p>
+
+              <p>
+                These lectures will develop the classical
+                theory of Castelnuovo–Mumford regularity,
+                trace its role in these two stories, and focus
+                on the open problems and directions that remain.
+              </p>
+
+            </div>
+
+          </details>
 
           <span class="lecture-status">
+
             Lecture notes will be uploaded very soon.
+
           </span>
 
         </article>
@@ -362,25 +567,76 @@
           </span>
 
           <h3>
-            Edge Ideals, Toric Ideals and Their Combinatorics
+            Edge ideals, toric ideals and their combinatorics.
           </h3>
 
           <p class="lecture-speaker">
-            Philippe Gimenez
+
+            <a
+              class="speaker-link"
+              href="https://orcid.org/0000-0002-5436-9837"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="ORCID research profile"
+            >
+              Philippe Gimenez
+            </a>
+
           </p>
 
           <p class="lecture-affiliation">
             University of Valladolid
           </p>
 
-          <p class="lecture-description">
-            The interplay between commutative algebra
-            and combinatorics through the study of
-            edge ideals and toric ideals.
-          </p>
+          <details class="lecture-abstract">
+
+            <summary>
+              Abstract
+            </summary>
+
+            <div class="abstract-content">
+
+              <p>
+                This course is devoted to some of the rich
+                interactions between commutative algebra and
+                combinatorics. We will study two families of
+                ideals: edge ideals and homogeneous simplicial
+                toric ideals. The first ones are monomial ideals
+                while the second are binomial.
+              </p>
+
+              <p>
+                Our main goal is to show how combinatorics
+                can be used to compute algebraic invariants
+                such as graded Betti numbers,
+                Castelnuovo–Mumford regularity, projective
+                dimension, and Hilbert function. Those invariants
+                are related to the combinatorics of some
+                underlying graphs in the setting of edge ideals,
+                while in the toric setting they are closely
+                related to sumsets and additive combinatorics.
+              </p>
+
+              <p>
+                The course will also illustrate how the
+                interaction between commutative algebra and
+                combinatorics is genuinely bidirectional:
+                combinatorial structures often lead to new
+                algebraic results, while algebraic methods
+                can be used to solve combinatorial problems.
+                Most of the material presented is based on
+                recent joint work with Ignacio García-Marco,
+                Mario González-Sánchez, and Sara Asensio.
+              </p>
+
+            </div>
+
+          </details>
 
           <span class="lecture-status">
+
             Lecture notes will be uploaded very soon.
+
           </span>
 
         </article>
@@ -396,25 +652,53 @@
           </span>
 
           <h3>
-            Polynomial Interpolation and the Geometry of Fat Points
+            Polynomial Interpolation and the Geometry
+            of Fat Points
           </h3>
 
           <p class="lecture-speaker">
-            Tai Huy Ha
+
+            <a
+              class="speaker-link"
+              href="https://www.math.tulane.edu/~tai/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Tai Huy Ha
+            </a>
+
           </p>
 
           <p class="lecture-affiliation">
             Tulane University
           </p>
 
-          <p class="lecture-description">
-            Polynomial interpolation problems and their
-            connections with the algebraic and geometric
-            properties of fat point schemes.
-          </p>
+          <details class="lecture-abstract">
+
+            <summary>
+              Abstract
+            </summary>
+
+            <div class="abstract-content">
+
+              <p>
+                In this lecture series, we will discuss a
+                number of questions on the polynomial
+                interpolation problem in several variables.
+                Particularly, we will examine the SHGH and
+                Nagata’s conjectures for points in the
+                projective plane, and Demailly’s conjecture
+                for points in arbitrary projective space.
+              </p>
+
+            </div>
+
+          </details>
 
           <span class="lecture-status">
+
             Lecture notes will be uploaded very soon.
+
           </span>
 
         </article>
@@ -430,25 +714,66 @@
           </span>
 
           <h3>
-            Lech’s Inequality for Flat Maps
+            Lech’s inequality for flat maps
           </h3>
 
           <p class="lecture-speaker">
-            Srikanth Iyengar
+
+            <a
+              class="speaker-link"
+              href="https://math.utah.edu/~iyengar/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Srikanth Iyengar
+            </a>
+
           </p>
 
           <p class="lecture-affiliation">
             University of Utah
           </p>
 
-          <p class="lecture-description">
-            The behavior of Hilbert–Samuel multiplicity
-            under flat local homomorphisms and the
-            inequalities associated with Lech’s problem.
-          </p>
+          <details class="lecture-abstract">
+
+            <summary>
+              Abstract
+            </summary>
+
+            <div class="abstract-content">
+
+              <p>
+                The goal of my lectures is to discuss Lech’s
+                inequality regarding the behavior of
+                multiplicities of local rings along flat maps.
+                Lech made his conjecture in 1960. It was
+                resolved only a few months ago by a large
+                language model developed by OpenAI.
+              </p>
+
+              <p>
+                The techniques used in the proof build on
+                the work of Linquan Ma, who proved it when
+                the base ring is the localization of a
+                standard graded ring over a field, but
+                introduce also some new innovations.
+              </p>
+
+              <p>
+                My plan is to survey some of the ideas
+                introduced by Ma, and in the preprint posted
+                by OpenAI, towards the resolution of Lech’s
+                conjecture.
+              </p>
+
+            </div>
+
+          </details>
 
           <span class="lecture-status">
+
             Lecture notes will be uploaded very soon.
+
           </span>
 
         </article>
@@ -464,24 +789,59 @@
           </span>
 
           <h3>
-            On an Ideal Membership Problem
+            On an ideal membership problem
           </h3>
 
           <p class="lecture-speaker">
-            Anurag Singh
+
+            <a
+              class="speaker-link"
+              href="https://www.math.utah.edu/~singh/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Anurag Singh
+            </a>
+
           </p>
 
           <p class="lecture-affiliation">
             University of Utah
           </p>
 
-          <p class="lecture-description">
-            An investigation of an ideal membership problem
-            and the commutative algebra underlying it.
-          </p>
+          <details class="lecture-abstract">
+
+            <summary>
+              Abstract
+            </summary>
+
+            <div class="abstract-content">
+
+              <p>
+                We will discuss an ideal membership result
+                due to Hochster: Take any $n+1$ polynomials
+                in a polynomial ring in $n$ variables; then
+                the $n$-th power of their product belongs to
+                the ideal generated by their $(n+1)$-st powers.
+                This uses the Briançon–Skoda theorem,
+                and no simpler proof is known.
+              </p>
+
+              <p>
+                Recent joint work with Mel Hochster,
+                Jack Jeffries, and Nawaj KC explores the
+                optimality of this result, and improvements
+                in a few different directions.
+              </p>
+
+            </div>
+
+          </details>
 
           <span class="lecture-status">
+
             Lecture notes will be uploaded very soon.
+
           </span>
 
         </article>
@@ -530,11 +890,15 @@
     <div class="shell footer-inner">
 
       <span>
+
         © 2026 Soumyadeep Misra.
+
       </span>
 
       <span>
+
         Department of Mathematics · University of Kansas · Snow Hall 562
+
       </span>
 
     </div>
@@ -544,4 +908,5 @@
   <script src="assets/js/main.js"></script>
 
 </body>
+
 </html>
