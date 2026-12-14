@@ -196,16 +196,29 @@
       line-height: 1.5;
     }
 
+    /* Available lecture notes */
+
+    .lecture-notes {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 1rem;
+      padding-top: .85rem;
+      border-top: 1px solid var(--line,#e5ded2);
+    }
+
     .lecture-pdf-link {
       display: inline-flex;
       align-items: center;
       gap: .35rem;
-      margin-top: 1rem;
       color: var(--accent,#244d3f);
       font-size: .9rem;
       font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 3px;
+    }
+
+    .lecture-pdf-link:hover {
+      color: var(--ink,#1e252d);
     }
 
     /* Responsive layout */
@@ -461,9 +474,9 @@
 
       <p style="margin-top:.6rem;color:var(--muted,#666);">
 
-        The lecture notes are currently being prepared
-        and will be uploaded very soon. The abstracts
-        below are taken from the official workshop schedule.
+        Lecture notes are available below as PDF files.
+        The remaining lecture notes will be uploaded very soon.
+        The abstracts are taken from the official workshop schedule.
 
       </p>
 
@@ -548,11 +561,21 @@
 
           </details>
 
-          <span class="lecture-status">
+          <!-- GIULIO'S LECTURE NOTES -->
 
-            Lecture notes will be uploaded very soon.
+          <div class="lecture-notes">
 
-          </span>
+            <a
+              class="lecture-pdf-link"
+              href="assets/files/RDCA_Giulio.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Giulio Caviglia's lecture notes PDF"
+            >
+              Lecture Notes (PDF)
+            </a>
+
+          </div>
 
         </article>
 
@@ -633,11 +656,21 @@
 
           </details>
 
-          <span class="lecture-status">
+          <!-- PHILIPPE'S LECTURE NOTES -->
 
-            Lecture notes will be uploaded very soon.
+          <div class="lecture-notes">
 
-          </span>
+            <a
+              class="lecture-pdf-link"
+              href="assets/files/RDCA_Gimenez.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Philippe Gimenez's lecture notes PDF"
+            >
+              Lecture Notes (PDF)
+            </a>
+
+          </div>
 
         </article>
 
