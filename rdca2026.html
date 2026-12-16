@@ -4,7 +4,6 @@
 <head>
 
   <meta charset="UTF-8" />
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <meta
@@ -15,7 +14,6 @@
   <title>NCMW – Recent Developments in Commutative Algebra (2026) | Soumyadeep Misra</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
@@ -60,7 +58,7 @@
     /* Lecture series cards */
 
     .lecture-series-grid {
-      align-items: start;
+      align-items: stretch;
     }
 
     .lecture-series-grid .content-card {
@@ -108,66 +106,132 @@
       margin-bottom: 1rem;
     }
 
-    /* Expandable abstracts */
+    /* Abstract and lecture notes buttons */
 
-    .lecture-abstract {
+    .lecture-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .65rem;
+      margin-top: auto;
       width: 100%;
-      margin-top: .6rem;
-      margin-bottom: .7rem;
     }
 
-    .lecture-abstract summary {
+    .abstract-button,
+    .lecture-pdf-link,
+    .pdf-open-link {
       display: inline-flex;
       align-items: center;
-      gap: .45rem;
+      justify-content: center;
+      margin: 0;
       padding: .55rem .95rem;
       border: 1px solid var(--accent,#244d3f);
       border-radius: 999px;
       background: transparent;
       color: var(--accent,#244d3f);
-      font-family: inherit;
+      font: inherit;
       font-size: .84rem;
       font-weight: 750;
+      line-height: 1.3;
+      text-decoration: none;
       cursor: pointer;
-      list-style: none;
       transition:
         background .18s,
         color .18s;
     }
 
-    .lecture-abstract summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .lecture-abstract summary::before {
-      content: "+";
-      font-size: 1.05rem;
-      line-height: 1;
-    }
-
-    .lecture-abstract[open] summary::before {
-      content: "−";
-    }
-
-    .lecture-abstract summary:hover,
-    .lecture-abstract summary:focus-visible {
-      background: var(--accent,#244d3f);
-      color: white;
-    }
-
-    .lecture-abstract[open] summary {
+    .lecture-pdf-link {
       background: #edf3ef;
     }
 
-    .lecture-abstract[open] summary:hover {
+    .abstract-button:hover,
+    .abstract-button:focus-visible,
+    .lecture-pdf-link:hover,
+    .lecture-pdf-link:focus-visible,
+    .pdf-open-link:hover,
+    .pdf-open-link:focus-visible {
       background: var(--accent,#244d3f);
       color: white;
     }
 
+    /* Shared popup styling */
+
+    .abstract-modal,
+    .pdf-modal {
+      width: min(760px, calc(100% - 32px));
+      max-height: 85vh;
+      max-height: 85dvh;
+      padding: 0;
+      border: 1px solid var(--line,#e5ded2);
+      border-radius: 20px;
+      background: var(--surface,#fffdfa);
+      color: var(--ink,#1e252d);
+      box-shadow: 0 30px 90px rgba(15,30,25,.28);
+      overflow: hidden;
+    }
+
+    .abstract-modal::backdrop,
+    .pdf-modal::backdrop {
+      background: rgba(19,30,27,.65);
+      backdrop-filter: blur(4px);
+    }
+
+    .abstract-modal-inner,
+    .pdf-modal-inner {
+      display: flex;
+      flex-direction: column;
+      max-height: 85vh;
+      max-height: 85dvh;
+    }
+
+    .abstract-modal-header,
+    .pdf-modal-header {
+      display: flex;
+      flex-shrink: 0;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.3rem;
+      border-bottom: 1px solid var(--line,#e5ded2);
+    }
+
+    .abstract-modal-header h2,
+    .pdf-modal-header h2 {
+      font-family: var(--serif,'Cormorant Garamond',serif);
+      font-size: 1.65rem;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .abstract-modal-meta {
+      margin: .35rem 0 0;
+      color: var(--muted,#666);
+      font-size: .88rem;
+    }
+
+    .abstract-close {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line,#e5ded2);
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .abstract-close:hover {
+      background: #edf3ef;
+    }
+
+    /* Abstract popup content */
+
     .abstract-content {
-      margin-top: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--line,#e5ded2);
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 1.35rem;
       font-size: .94rem;
       line-height: 1.75;
       color: #3f4852;
@@ -181,7 +245,11 @@
       margin-bottom: 0;
     }
 
-    /* Lecture notes availability */
+    body.abstract-modal-open {
+      overflow: hidden;
+    }
+
+    /* Forthcoming lecture notes */
 
     .lecture-status {
       display: block;
@@ -196,29 +264,49 @@
       line-height: 1.5;
     }
 
-    /* Available lecture notes */
+    /* Lecture notes PDF popup */
 
-    .lecture-notes {
+    .pdf-modal {
+      width: min(1100px, calc(100% - 24px));
+      height: min(900px, 92vh);
+      height: min(900px, 92dvh);
+      max-height: 92vh;
+      max-height: 92dvh;
+    }
+
+    .pdf-modal-inner {
+      height: 100%;
+      max-height: none;
+    }
+
+    .pdf-modal-body {
+      flex: 1;
+      min-height: 0;
+      background: #202124;
+    }
+
+    .pdf-frame {
+      display: block;
       width: 100%;
-      box-sizing: border-box;
-      margin-top: 1rem;
-      padding-top: .85rem;
+      height: 100%;
+      border: 0;
+      background: white;
+    }
+
+    .pdf-modal-footer {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem;
+      padding: .8rem 1.15rem;
       border-top: 1px solid var(--line,#e5ded2);
     }
 
-    .lecture-pdf-link {
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
-      color: var(--accent,#244d3f);
-      font-size: .9rem;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .lecture-pdf-link:hover {
-      color: var(--ink,#1e252d);
+    .pdf-hint {
+      font-size: .8rem;
+      color: var(--muted,#666);
     }
 
     /* Responsive layout */
@@ -235,12 +323,34 @@
         line-height: 1.7;
       }
 
+      .abstract-modal-header,
+      .pdf-modal-header {
+        padding: 1rem;
+      }
+
+      .abstract-modal-header h2,
+      .pdf-modal-header h2 {
+        font-size: 1.35rem;
+      }
+
+      .pdf-modal {
+        width: calc(100% - 16px);
+        height: 94dvh;
+        max-height: 94dvh;
+      }
+
+      .pdf-modal-footer {
+        justify-content: flex-end;
+      }
+
     }
 
     @media(prefers-reduced-motion:reduce) {
 
       .lecture-series-grid .content-card,
-      .lecture-abstract summary {
+      .abstract-button,
+      .lecture-pdf-link,
+      .pdf-open-link {
         transition: none;
       }
 
@@ -517,57 +627,62 @@
             Purdue University
           </p>
 
-          <details class="lecture-abstract">
+          <!-- Abstract content -->
 
-            <summary>
+          <template class="abstract-template">
+
+            <p>
+              Castelnuovo–Mumford regularity is a central
+              invariant in commutative algebra and algebraic
+              geometry, measuring the complexity of a graded
+              module through the shifts in its minimal free
+              resolution. Its importance is underscored by
+              two major recent developments: the resolution
+              of Stillman’s Conjecture by Ananyan and Hochster,
+              and the disproof of the Eisenbud–Goto Conjecture
+              by McCullough and Peeva.
+            </p>
+
+            <p>
+              Both results, rather than settling questions
+              about regularity itself, reveal how fundamental
+              this invariant is to the field. They leave open
+              what may be the central remaining problems:
+              does a double-exponential bound on the regularity
+              of homogeneous ideals exist in terms of the
+              degrees of their generators alone (independent
+              of the number of variables)? And does an
+              analogous bound hold for prime ideals in terms
+              of their multiplicity?
+            </p>
+
+            <p>
+              These lectures will develop the classical
+              theory of Castelnuovo–Mumford regularity,
+              trace its role in these two stories, and focus
+              on the open problems and directions that remain.
+            </p>
+
+          </template>
+
+          <!-- Abstract and notes buttons -->
+
+          <div class="lecture-actions">
+
+            <button
+              class="abstract-button"
+              type="button"
+              data-abstract-button
+              aria-haspopup="dialog"
+            >
               Abstract
-            </summary>
-
-            <div class="abstract-content">
-
-              <p>
-                Castelnuovo–Mumford regularity is a central
-                invariant in commutative algebra and algebraic
-                geometry, measuring the complexity of a graded
-                module through the shifts in its minimal free
-                resolution. Its importance is underscored by
-                two major recent developments: the resolution
-                of Stillman’s Conjecture by Ananyan and Hochster,
-                and the disproof of the Eisenbud–Goto Conjecture
-                by McCullough and Peeva.
-              </p>
-
-              <p>
-                Both results, rather than settling questions
-                about regularity itself, reveal how fundamental
-                this invariant is to the field. They leave open
-                what may be the central remaining problems:
-                does a double-exponential bound on the regularity
-                of homogeneous ideals exist in terms of the
-                degrees of their generators alone (independent
-                of the number of variables)? And does an
-                analogous bound hold for prime ideals in terms
-                of their multiplicity?
-              </p>
-
-              <p>
-                These lectures will develop the classical
-                theory of Castelnuovo–Mumford regularity,
-                trace its role in these two stories, and focus
-                on the open problems and directions that remain.
-              </p>
-
-            </div>
-
-          </details>
-
-          <!-- GIULIO'S LECTURE NOTES -->
-
-          <div class="lecture-notes">
+            </button>
 
             <a
               class="lecture-pdf-link"
               href="assets/files/RDCA_Giulio.pdf"
+              data-pdf-button
+              aria-haspopup="dialog"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open Giulio Caviglia's lecture notes PDF"
@@ -611,61 +726,66 @@
             University of Valladolid
           </p>
 
-          <details class="lecture-abstract">
+          <!-- Abstract content -->
 
-            <summary>
+          <template class="abstract-template">
+
+            <p>
+              This course is devoted to some of the rich
+              interactions between commutative algebra and
+              combinatorics. We will study two families of
+              ideals: edge ideals and homogeneous simplicial
+              toric ideals. The first ones are monomial ideals
+              while the second are binomial.
+            </p>
+
+            <p>
+              Our main goal is to show how combinatorics
+              can be used to compute algebraic invariants
+              such as graded Betti numbers,
+              Castelnuovo–Mumford regularity, projective
+              dimension, and Hilbert function. Those invariants
+              are related to the combinatorics of some
+              underlying graphs in the setting of edge ideals,
+              while in the toric setting they are closely
+              related to sumsets and additive combinatorics.
+            </p>
+
+            <p>
+              The course will also illustrate how the
+              interaction between commutative algebra and
+              combinatorics is genuinely bidirectional:
+              combinatorial structures often lead to new
+              algebraic results, while algebraic methods
+              can be used to solve combinatorial problems.
+              Most of the material presented is based on
+              recent joint work with Ignacio García-Marco,
+              Mario González-Sánchez, and Sara Asensio.
+            </p>
+
+          </template>
+
+          <!-- Abstract and references buttons -->
+
+          <div class="lecture-actions">
+
+            <button
+              class="abstract-button"
+              type="button"
+              data-abstract-button
+              aria-haspopup="dialog"
+            >
               Abstract
-            </summary>
-
-            <div class="abstract-content">
-
-              <p>
-                This course is devoted to some of the rich
-                interactions between commutative algebra and
-                combinatorics. We will study two families of
-                ideals: edge ideals and homogeneous simplicial
-                toric ideals. The first ones are monomial ideals
-                while the second are binomial.
-              </p>
-
-              <p>
-                Our main goal is to show how combinatorics
-                can be used to compute algebraic invariants
-                such as graded Betti numbers,
-                Castelnuovo–Mumford regularity, projective
-                dimension, and Hilbert function. Those invariants
-                are related to the combinatorics of some
-                underlying graphs in the setting of edge ideals,
-                while in the toric setting they are closely
-                related to sumsets and additive combinatorics.
-              </p>
-
-              <p>
-                The course will also illustrate how the
-                interaction between commutative algebra and
-                combinatorics is genuinely bidirectional:
-                combinatorial structures often lead to new
-                algebraic results, while algebraic methods
-                can be used to solve combinatorial problems.
-                Most of the material presented is based on
-                recent joint work with Ignacio García-Marco,
-                Mario González-Sánchez, and Sara Asensio.
-              </p>
-
-            </div>
-
-          </details>
-
-          <!-- PHILIPPE'S LECTURE NOTES -->
-
-          <div class="lecture-notes">
+            </button>
 
             <a
               class="lecture-pdf-link"
               href="assets/files/RDCA_Gimenez.pdf"
+              data-pdf-button
+              aria-haspopup="dialog"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Open Philippe Gimenez's lecture notes PDF"
+              aria-label="Open Philippe Gimenez's slide talk references PDF"
             >
               Slide Talk References
             </a>
@@ -706,33 +826,48 @@
             Tulane University
           </p>
 
-          <details class="lecture-abstract">
+          <!-- Abstract content -->
 
-            <summary>
+          <template class="abstract-template">
+
+            <p>
+              In this lecture series, we will discuss a
+              number of questions on the polynomial
+              interpolation problem in several variables.
+              Particularly, we will examine the SHGH and
+              Nagata’s conjectures for points in the
+              projective plane, and Demailly’s conjecture
+              for points in arbitrary projective space.
+            </p>
+
+          </template>
+
+          <!-- Abstract and summarised notes buttons -->
+
+          <div class="lecture-actions">
+
+            <button
+              class="abstract-button"
+              type="button"
+              data-abstract-button
+              aria-haspopup="dialog"
+            >
               Abstract
-            </summary>
+            </button>
 
-            <div class="abstract-content">
+            <a
+              class="lecture-pdf-link"
+              href="assets/files/RDCA_Tai.pdf"
+              data-pdf-button
+              aria-haspopup="dialog"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Tai Huy Ha's summarised lecture notes PDF"
+            >
+              Summarised Lecture Notes
+            </a>
 
-              <p>
-                In this lecture series, we will discuss a
-                number of questions on the polynomial
-                interpolation problem in several variables.
-                Particularly, we will examine the SHGH and
-                Nagata’s conjectures for points in the
-                projective plane, and Demailly’s conjecture
-                for points in arbitrary projective space.
-              </p>
-
-            </div>
-
-          </details>
-
-          <span class="lecture-status">
-
-            Lecture notes will be uploaded very soon.
-
-          </span>
+          </div>
 
         </article>
 
@@ -767,41 +902,48 @@
             University of Utah
           </p>
 
-          <details class="lecture-abstract">
+          <!-- Abstract content -->
 
-            <summary>
+          <template class="abstract-template">
+
+            <p>
+              The goal of my lectures is to discuss Lech’s
+              inequality regarding the behavior of
+              multiplicities of local rings along flat maps.
+              Lech made his conjecture in 1960. It was
+              resolved only a few months ago by a large
+              language model developed by OpenAI.
+            </p>
+
+            <p>
+              The techniques used in the proof build on
+              the work of Linquan Ma, who proved it when
+              the base ring is the localization of a
+              standard graded ring over a field, but
+              introduce also some new innovations.
+            </p>
+
+            <p>
+              My plan is to survey some of the ideas
+              introduced by Ma, and in the preprint posted
+              by OpenAI, towards the resolution of Lech’s
+              conjecture.
+            </p>
+
+          </template>
+
+          <div class="lecture-actions">
+
+            <button
+              class="abstract-button"
+              type="button"
+              data-abstract-button
+              aria-haspopup="dialog"
+            >
               Abstract
-            </summary>
+            </button>
 
-            <div class="abstract-content">
-
-              <p>
-                The goal of my lectures is to discuss Lech’s
-                inequality regarding the behavior of
-                multiplicities of local rings along flat maps.
-                Lech made his conjecture in 1960. It was
-                resolved only a few months ago by a large
-                language model developed by OpenAI.
-              </p>
-
-              <p>
-                The techniques used in the proof build on
-                the work of Linquan Ma, who proved it when
-                the base ring is the localization of a
-                standard graded ring over a field, but
-                introduce also some new innovations.
-              </p>
-
-              <p>
-                My plan is to survey some of the ideas
-                introduced by Ma, and in the preprint posted
-                by OpenAI, towards the resolution of Lech’s
-                conjecture.
-              </p>
-
-            </div>
-
-          </details>
+          </div>
 
           <span class="lecture-status">
 
@@ -842,34 +984,41 @@
             University of Utah
           </p>
 
-          <details class="lecture-abstract">
+          <!-- Abstract content -->
 
-            <summary>
+          <template class="abstract-template">
+
+            <p>
+              We will discuss an ideal membership result
+              due to Hochster: Take any $n+1$ polynomials
+              in a polynomial ring in $n$ variables; then
+              the $n$-th power of their product belongs to
+              the ideal generated by their $(n+1)$-st powers.
+              This uses the Briançon–Skoda theorem,
+              and no simpler proof is known.
+            </p>
+
+            <p>
+              Recent joint work with Mel Hochster,
+              Jack Jeffries, and Nawaj KC explores the
+              optimality of this result, and improvements
+              in a few different directions.
+            </p>
+
+          </template>
+
+          <div class="lecture-actions">
+
+            <button
+              class="abstract-button"
+              type="button"
+              data-abstract-button
+              aria-haspopup="dialog"
+            >
               Abstract
-            </summary>
+            </button>
 
-            <div class="abstract-content">
-
-              <p>
-                We will discuss an ideal membership result
-                due to Hochster: Take any $n+1$ polynomials
-                in a polynomial ring in $n$ variables; then
-                the $n$-th power of their product belongs to
-                the ideal generated by their $(n+1)$-st powers.
-                This uses the Briançon–Skoda theorem,
-                and no simpler proof is known.
-              </p>
-
-              <p>
-                Recent joint work with Mel Hochster,
-                Jack Jeffries, and Nawaj KC explores the
-                optimality of this result, and improvements
-                in a few different directions.
-              </p>
-
-            </div>
-
-          </details>
+          </div>
 
           <span class="lecture-status">
 
@@ -915,6 +1064,130 @@
   </main>
 
   <!-- =========================================================
+       ABSTRACT POPUP
+       ========================================================= -->
+
+  <dialog
+    class="abstract-modal"
+    id="abstract-modal"
+    aria-labelledby="abstract-modal-title"
+  >
+
+    <div class="abstract-modal-inner">
+
+      <header class="abstract-modal-header">
+
+        <div>
+
+          <h2 id="abstract-modal-title">
+            Abstract
+          </h2>
+
+          <p
+            class="abstract-modal-meta"
+            id="abstract-modal-meta"
+          ></p>
+
+        </div>
+
+        <button
+          class="abstract-close"
+          id="abstract-close"
+          type="button"
+          aria-label="Close abstract"
+          autofocus
+        >
+          ×
+        </button>
+
+      </header>
+
+      <div
+        class="abstract-content"
+        id="abstract-modal-body"
+      ></div>
+
+    </div>
+
+  </dialog>
+
+  <!-- =========================================================
+       LECTURE NOTES PDF POPUP
+       ========================================================= -->
+
+  <dialog
+    class="pdf-modal"
+    id="pdf-modal"
+    aria-labelledby="pdf-modal-title"
+  >
+
+    <div class="pdf-modal-inner">
+
+      <header class="pdf-modal-header">
+
+        <div>
+
+          <h2 id="pdf-modal-title">
+            Lecture Notes
+          </h2>
+
+          <p
+            class="abstract-modal-meta"
+            id="pdf-modal-meta"
+          ></p>
+
+        </div>
+
+        <button
+          class="abstract-close"
+          id="pdf-close"
+          type="button"
+          aria-label="Close PDF preview"
+          autofocus
+        >
+          ×
+        </button>
+
+      </header>
+
+      <!-- Embedded PDF viewer -->
+
+      <div class="pdf-modal-body">
+
+        <iframe
+          class="pdf-frame"
+          id="pdf-frame"
+          title="Lecture notes PDF preview"
+          src="about:blank"
+        ></iframe>
+
+      </div>
+
+      <!-- Open PDF in new tab -->
+
+      <footer class="pdf-modal-footer">
+
+        <span class="pdf-hint">
+          If the preview is unavailable, open the PDF in a new tab.
+        </span>
+
+        <a
+          class="pdf-open-link"
+          id="pdf-open-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open PDF in new tab
+        </a>
+
+      </footer>
+
+    </div>
+
+  </dialog>
+
+  <!-- =========================================================
        FOOTER
        ========================================================= -->
 
@@ -939,6 +1212,279 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+
+  <!-- =========================================================
+       ABSTRACT AND PDF POPUP FUNCTIONALITY
+       ========================================================= -->
+
+  <script>
+
+    /* =======================================================
+       ABSTRACT POPUP
+       ======================================================= */
+
+    const abstractModal =
+      document.getElementById('abstract-modal');
+
+    const abstractBody =
+      document.getElementById('abstract-modal-body');
+
+    let abstractTrigger = null;
+
+    document
+      .querySelectorAll('[data-abstract-button]')
+      .forEach(button => {
+
+        button.addEventListener('click', async () => {
+
+          const card = button.closest('.content-card');
+
+          const template =
+            card.querySelector('.abstract-template');
+
+          abstractTrigger = button;
+
+          const title = card
+            .querySelector('h3')
+            .textContent
+            .trim()
+            .replace(/\s+/g, ' ');
+
+          const speaker = card
+            .querySelector('.lecture-speaker')
+            .textContent
+            .trim();
+
+          const affiliation = card
+            .querySelector('.lecture-affiliation')
+            .textContent
+            .trim();
+
+          document
+            .getElementById('abstract-modal-title')
+            .textContent = title;
+
+          document
+            .getElementById('abstract-modal-meta')
+            .textContent = speaker + ' · ' + affiliation;
+
+          /* Clear previous MathJax content */
+
+          window.MathJax?.typesetClear?.([
+            abstractBody
+          ]);
+
+          /* Insert the selected abstract */
+
+          abstractBody.replaceChildren(
+            template.content.cloneNode(true)
+          );
+
+          /* Open the abstract popup */
+
+          abstractModal.showModal();
+
+          abstractBody.scrollTop = 0;
+
+          document.body.classList.add(
+            'abstract-modal-open'
+          );
+
+          /* Render mathematical notation */
+
+          try {
+
+            if (window.MathJax?.startup?.promise) {
+
+              await window.MathJax.startup.promise;
+
+            }
+
+            if (
+              abstractModal.open &&
+              window.MathJax?.typesetPromise
+            ) {
+
+              await window.MathJax.typesetPromise([
+                abstractBody
+              ]);
+
+            }
+
+          } catch (error) {
+
+            console.error('MathJax error:', error);
+
+          }
+
+        });
+
+      });
+
+    /* Close abstract popup */
+
+    document
+      .getElementById('abstract-close')
+      .addEventListener('click', () => {
+
+        abstractModal.close();
+
+      });
+
+    /* Close abstract by clicking outside */
+
+    abstractModal.addEventListener('click', event => {
+
+      if (event.target === abstractModal) {
+
+        abstractModal.close();
+
+      }
+
+    });
+
+    /* Restore scrolling and focus */
+
+    abstractModal.addEventListener('close', () => {
+
+      document.body.classList.remove(
+        'abstract-modal-open'
+      );
+
+      abstractTrigger?.focus();
+
+    });
+
+    /* =======================================================
+       LECTURE NOTES PDF POPUP
+       ======================================================= */
+
+    const pdfModal =
+      document.getElementById('pdf-modal');
+
+    const pdfFrame =
+      document.getElementById('pdf-frame');
+
+    const pdfOpenLink =
+      document.getElementById('pdf-open-link');
+
+    let pdfTrigger = null;
+
+    /* Open PDF popup */
+
+    document
+      .querySelectorAll('[data-pdf-button]')
+      .forEach(link => {
+
+        link.addEventListener('click', event => {
+
+          /*
+            Preserve Ctrl-click, Cmd-click and
+            normal new-tab browser shortcuts.
+          */
+
+          if (
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey ||
+            typeof pdfModal.showModal !== 'function'
+          ) {
+
+            return;
+
+          }
+
+          event.preventDefault();
+
+          const card = link.closest('.content-card');
+
+          pdfTrigger = link;
+
+          const title = card
+            .querySelector('h3')
+            .textContent
+            .trim()
+            .replace(/\s+/g, ' ');
+
+          const speaker = card
+            .querySelector('.lecture-speaker')
+            .textContent
+            .trim();
+
+          const affiliation = card
+            .querySelector('.lecture-affiliation')
+            .textContent
+            .trim();
+
+          /* Set popup title and speaker information */
+
+          document
+            .getElementById('pdf-modal-title')
+            .textContent = title;
+
+          document
+            .getElementById('pdf-modal-meta')
+            .textContent =
+              speaker + ' · ' + affiliation;
+
+          /* Load the PDF into the popup viewer */
+
+          pdfFrame.src = link.href;
+
+          /* Set the new-tab PDF link */
+
+          pdfOpenLink.href = link.href;
+
+          /* Display the PDF popup */
+
+          pdfModal.showModal();
+
+          document.body.classList.add(
+            'abstract-modal-open'
+          );
+
+        });
+
+      });
+
+    /* Close PDF popup */
+
+    document
+      .getElementById('pdf-close')
+      .addEventListener('click', () => {
+
+        pdfModal.close();
+
+      });
+
+    /* Close PDF popup by clicking outside */
+
+    pdfModal.addEventListener('click', event => {
+
+      if (event.target === pdfModal) {
+
+        pdfModal.close();
+
+      }
+
+    });
+
+    /* Clear PDF and restore scrolling */
+
+    pdfModal.addEventListener('close', () => {
+
+      pdfFrame.src = 'about:blank';
+
+      document.body.classList.remove(
+        'abstract-modal-open'
+      );
+
+      pdfTrigger?.focus();
+
+    });
+
+  </script>
 
 </body>
 
