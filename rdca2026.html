@@ -4,6 +4,7 @@
 <head>
 
   <meta charset="UTF-8" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <meta
@@ -152,11 +153,11 @@
       color: white;
     }
 
-    /* Shared modal styling */
+    /* Shared popup styling */
 
     .abstract-modal,
     .pdf-modal {
-      width: min(760px,calc(100% - 32px));
+      width: min(760px, calc(100% - 32px));
       max-height: 85vh;
       max-height: 85dvh;
       margin: auto;
@@ -225,7 +226,7 @@
       background: #edf3ef;
     }
 
-    /* Abstract popup content */
+    /* Abstract content */
 
     .abstract-content {
       min-height: 0;
@@ -264,12 +265,14 @@
       line-height: 1.5;
     }
 
-    /* Mobile-compatible PDF viewer */
+    /* =====================================================
+       CONTINUOUS SCROLLING PDF VIEWER
+       ===================================================== */
 
     .pdf-modal {
-      width: min(1100px,calc(100% - 24px));
-      height: min(900px,92vh);
-      height: min(900px,92dvh);
+      width: min(1100px, calc(100% - 24px));
+      height: min(900px, 92vh);
+      height: min(900px, 92dvh);
       max-height: 92vh;
       max-height: 92dvh;
     }
@@ -289,15 +292,41 @@
       padding: 10px;
     }
 
-    .pdf-page {
-      display: block;
+    /* All PDF pages appear in one vertical document */
+
+    .pdf-pages {
+      width: min(100%, 1000px);
       margin: 0 auto;
-      max-width: 100%;
-      height: auto;
-      background: white;
+      display: grid;
+      gap: 8px;
     }
 
-    .pdf-page[hidden],
+    .pdf-sheet {
+      position: relative;
+      width: 100%;
+      background: white;
+      overflow: hidden;
+    }
+
+    .pdf-page {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .pdf-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #666;
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    .pdf-placeholder[hidden],
     .pdf-status[hidden] {
       display: none !important;
     }
@@ -309,7 +338,7 @@
       font-size: .9rem;
     }
 
-    /* PDF navigation */
+    /* Fixed footer of PDF popup */
 
     .pdf-modal-footer {
       display: flex;
@@ -319,30 +348,8 @@
       flex-wrap: wrap;
       gap: .5rem;
       padding: .65rem 1rem;
-      padding-bottom: max(.65rem,env(safe-area-inset-bottom));
+      padding-bottom: max(.65rem, env(safe-area-inset-bottom));
       border-top: 1px solid var(--line,#e5ded2);
-    }
-
-    .pdf-navigation {
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-    }
-
-    .pdf-nav-button {
-      min-width: 44px;
-      min-height: 44px;
-      border: 1px solid var(--line,#e5ded2);
-      border-radius: 10px;
-      background: transparent;
-      color: var(--ink,#1e252d);
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .pdf-nav-button:disabled {
-      opacity: .45;
-      cursor: default;
     }
 
     .pdf-page-number {
@@ -350,7 +357,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Responsive mobile layout */
+    /* Mobile layout */
 
     @media(max-width:600px) {
 
@@ -393,9 +400,7 @@
     @media(prefers-reduced-motion:reduce) {
 
       .lecture-series-grid .content-card,
-      .abstract-button,
-      .lecture-pdf-link,
-      .pdf-open-link {
+      .abstract-button {
         transition: none;
       }
 
@@ -426,13 +431,11 @@
 
 <body>
 
-  <a class="skip" href="#main">
-    Skip to content
-  </a>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- =========================================================
+  <!-- =====================================================
        HEADER
-       ========================================================= -->
+       ===================================================== -->
 
   <header class="site-header">
 
@@ -442,9 +445,7 @@
 
         Soumyadeep Misra
 
-        <small>
-          Mathematics · University of Kansas
-        </small>
+        <small>Mathematics · University of Kansas</small>
 
       </a>
 
@@ -508,13 +509,11 @@
 
   </header>
 
-  <!-- =========================================================
+  <!-- =====================================================
        MAIN CONTENT
-       ========================================================= -->
+       ===================================================== -->
 
   <main id="main">
-
-    <!-- WORKSHOP HERO -->
 
     <section class="page-hero">
 
@@ -550,7 +549,6 @@
           <span class="workshop-detail">
 
             <strong>Venue:</strong>
-
             IIT Madras, Chennai
 
           </span>
@@ -558,7 +556,6 @@
           <span class="workshop-detail">
 
             <strong>Dates:</strong>
-
             December 9–14, 2026
 
           </span>
@@ -588,9 +585,9 @@
 
     </section>
 
-    <!-- =======================================================
+    <!-- =====================================================
          LECTURE SERIES
-         ======================================================= -->
+         ===================================================== -->
 
     <section class="shell content">
 
@@ -598,10 +595,7 @@
         ← Back to all notes
       </a>
 
-      <h2
-        class="section-title"
-        style="margin-top:2rem;"
-      >
+      <h2 class="section-title" style="margin-top:2rem;">
         Lecture Series
       </h2>
 
@@ -618,15 +612,13 @@
         style="margin-top:1.2rem;"
       >
 
-        <!-- ===================================================
+        <!-- =================================================
              GIULIO CAVIGLIA
-             =================================================== -->
+             ================================================= -->
 
         <article class="content-card">
 
-          <span class="tag">
-            Lecture series
-          </span>
+          <span class="tag">Lecture series</span>
 
           <h3>
             Castelnuovo–Mumford Regularity:
@@ -699,9 +691,9 @@
 
             <a
               class="lecture-pdf-link"
-              href="assets/files/RDCA_Giulio.pdf"
               data-pdf-button
               aria-haspopup="dialog"
+              href="assets/files/RDCA_Giulio.pdf"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open Giulio Caviglia's lecture notes PDF"
@@ -713,15 +705,13 @@
 
         </article>
 
-        <!-- ===================================================
+        <!-- =================================================
              PHILIPPE GIMENEZ
-             =================================================== -->
+             ================================================= -->
 
         <article class="content-card">
 
-          <span class="tag">
-            Lecture series
-          </span>
+          <span class="tag">Lecture series</span>
 
           <h3>
             Edge ideals, toric ideals and their combinatorics.
@@ -795,12 +785,12 @@
 
             <a
               class="lecture-pdf-link"
-              href="assets/files/RDCA_Gimenez.pdf"
               data-pdf-button
               aria-haspopup="dialog"
+              href="assets/files/RDCA_Gimenez.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Open Philippe Gimenez's slide talk references PDF"
+              aria-label="Open Philippe Gimenez's lecture notes PDF"
             >
               Slide Talk References
             </a>
@@ -809,15 +799,13 @@
 
         </article>
 
-        <!-- ===================================================
+        <!-- =================================================
              TAI HUY HA
-             =================================================== -->
+             ================================================= -->
 
         <article class="content-card">
 
-          <span class="tag">
-            Lecture series
-          </span>
+          <span class="tag">Lecture series</span>
 
           <h3>
             Polynomial Interpolation and the Geometry
@@ -868,9 +856,9 @@
 
             <a
               class="lecture-pdf-link"
-              href="assets/files/RDCA_Tai.pdf"
               data-pdf-button
               aria-haspopup="dialog"
+              href="assets/files/RDCA_Tai.pdf"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open Tai Huy Ha's summarised lecture notes PDF"
@@ -882,15 +870,13 @@
 
         </article>
 
-        <!-- ===================================================
+        <!-- =================================================
              SRIKANTH IYENGAR
-             =================================================== -->
+             ================================================= -->
 
         <article class="content-card">
 
-          <span class="tag">
-            Lecture series
-          </span>
+          <span class="tag">Lecture series</span>
 
           <h3>
             Lech’s inequality for flat maps
@@ -960,15 +946,13 @@
 
         </article>
 
-        <!-- ===================================================
+        <!-- =================================================
              ANURAG SINGH
-             =================================================== -->
+             ================================================= -->
 
         <article class="content-card">
 
-          <span class="tag">
-            Lecture series
-          </span>
+          <span class="tag">Lecture series</span>
 
           <h3>
             On an ideal membership problem
@@ -1035,9 +1019,9 @@
 
     </section>
 
-    <!-- =======================================================
+    <!-- =====================================================
          INVISIBLE VISITOR COUNTER
-         ======================================================= -->
+         ===================================================== -->
 
     <a
       href="https://info.flagcounter.com/Uzr2"
@@ -1066,9 +1050,9 @@
 
   </main>
 
-  <!-- =========================================================
+  <!-- =====================================================
        ABSTRACT POPUP
-       ========================================================= -->
+       ===================================================== -->
 
   <dialog
     class="abstract-modal"
@@ -1114,9 +1098,9 @@
 
   </dialog>
 
-  <!-- =========================================================
-       MOBILE-COMPATIBLE PDF POPUP
-       ========================================================= -->
+  <!-- =====================================================
+       CONTINUOUS SCROLLING PDF POPUP
+       ===================================================== -->
 
   <dialog
     class="pdf-modal"
@@ -1153,9 +1137,14 @@
 
       </header>
 
-      <!-- PDF canvas viewer -->
+      <!-- Continuous scrollable document -->
 
-      <div class="pdf-modal-body" id="pdf-viewer">
+      <div
+        class="pdf-modal-body"
+        id="pdf-viewer"
+        tabindex="0"
+        aria-label="Scrollable lecture notes"
+      >
 
         <p
           class="pdf-status"
@@ -1166,50 +1155,21 @@
           Loading PDF…
         </p>
 
-        <canvas
-          class="pdf-page"
-          id="pdf-canvas"
-          aria-label="PDF page preview"
-          hidden
-        ></canvas>
+        <div
+          class="pdf-pages"
+          id="pdf-pages"
+        ></div>
 
       </div>
 
-      <!-- PDF navigation and new-tab link -->
+      <!-- PDF page indicator and new-tab option -->
 
       <footer class="pdf-modal-footer">
 
-        <div class="pdf-navigation">
-
-          <button
-            class="pdf-nav-button"
-            id="pdf-prev"
-            type="button"
-            aria-label="Previous page"
-            disabled
-          >
-            ‹
-          </button>
-
-          <span
-            class="pdf-page-number"
-            id="pdf-page-number"
-            aria-live="polite"
-          >
-            – / –
-          </span>
-
-          <button
-            class="pdf-nav-button"
-            id="pdf-next"
-            type="button"
-            aria-label="Next page"
-            disabled
-          >
-            ›
-          </button>
-
-        </div>
+        <span
+          class="pdf-page-number"
+          id="pdf-page-number"
+        ></span>
 
         <a
           class="pdf-open-link"
@@ -1227,9 +1187,9 @@
 
   </dialog>
 
-  <!-- =========================================================
+  <!-- =====================================================
        FOOTER
-       ========================================================= -->
+       ===================================================== -->
 
   <footer class="footer">
 
@@ -1249,15 +1209,15 @@
 
   <script src="assets/js/main.js"></script>
 
-  <!-- =========================================================
+  <!-- =====================================================
        ABSTRACT AND PDF POPUP FUNCTIONALITY
-       ========================================================= -->
+       ===================================================== -->
 
   <script>
 
-    /* =======================================================
+    /* ===================================================
        ABSTRACT POPUP
-       ======================================================= */
+       =================================================== */
 
     const abstractModal =
       document.getElementById('abstract-modal');
@@ -1286,7 +1246,7 @@
               .querySelector('h3')
               .textContent
               .trim()
-              .replace(/\s+/g,' ');
+              .replace(/\s+/g, ' ');
 
           document
             .getElementById('abstract-modal-meta')
@@ -1316,9 +1276,7 @@
           try {
 
             if (window.MathJax?.startup?.promise) {
-
               await window.MathJax.startup.promise;
-
             }
 
             if (
@@ -1334,7 +1292,7 @@
 
           } catch (error) {
 
-            console.error('MathJax error:',error);
+            console.error('MathJax error:', error);
 
           }
 
@@ -1342,27 +1300,23 @@
 
       });
 
-    /* Close abstract */
-
     document
       .getElementById('abstract-close')
-      .addEventListener('click',() => {
+      .addEventListener('click', () => {
 
         abstractModal.close();
 
       });
 
-    abstractModal.addEventListener('click',event => {
+    abstractModal.addEventListener('click', event => {
 
       if (event.target === abstractModal) {
-
         abstractModal.close();
-
       }
 
     });
 
-    abstractModal.addEventListener('close',() => {
+    abstractModal.addEventListener('close', () => {
 
       document.body.classList.remove(
         'abstract-modal-open'
@@ -1372,12 +1326,12 @@
 
     });
 
-    /* =======================================================
-       MOBILE-COMPATIBLE PDF VIEWER
+    /* ===================================================
+       CONTINUOUS PDF VIEWER
 
-       Uses PDF.js instead of native browser PDF iframes.
-       Only one PDF page is rendered at a time.
-       ======================================================= */
+       Uses PDF.js with automatic page loading.
+       No previous or next page buttons.
+       =================================================== */
 
     const pdfModal =
       document.getElementById('pdf-modal');
@@ -1385,20 +1339,14 @@
     const pdfViewer =
       document.getElementById('pdf-viewer');
 
-    const pdfCanvas =
-      document.getElementById('pdf-canvas');
+    const pdfPages =
+      document.getElementById('pdf-pages');
 
     const pdfStatus =
       document.getElementById('pdf-status');
 
     const pdfOpenLink =
       document.getElementById('pdf-open-link');
-
-    const pdfPrev =
-      document.getElementById('pdf-prev');
-
-    const pdfNext =
-      document.getElementById('pdf-next');
 
     const pdfPageNumber =
       document.getElementById('pdf-page-number');
@@ -1412,9 +1360,9 @@
 
     let pdfTrigger = null;
 
-    /* =======================================================
+    /* ===================================================
        LOAD PDF.JS ON DEMAND
-       ======================================================= */
+       =================================================== */
 
     function loadPdfLibrary() {
 
@@ -1447,111 +1395,212 @@
 
     }
 
-    /* Check whether the current PDF session is active */
-
     function isCurrent(session) {
 
       return (
+        !!session &&
         pdfSession === session &&
         pdfModal.open
       );
 
     }
 
-    /* =======================================================
-       UPDATE PDF NAVIGATION
-       ======================================================= */
+    /* ===================================================
+       RELEASE UNUSED CANVAS MEMORY
+       =================================================== */
 
-    function updatePdfControls(session) {
+    function clearCanvas(slot) {
 
-      const ready =
-        isCurrent(session) &&
-        session.doc &&
-        !session.busy;
+      if (!slot.canvas) return;
 
-      pdfPrev.disabled =
-        !ready || session.page <= 1;
+      slot.canvas.remove();
 
-      pdfNext.disabled =
-        !ready || session.page >= session.doc.numPages;
+      slot.canvas.width = 0;
+      slot.canvas.height = 0;
 
-      pdfPageNumber.textContent = session.doc
+      slot.canvas = null;
 
-        ? session.page + ' / ' + session.doc.numPages
-
-        : '– / –';
+      slot.placeholder.hidden = false;
 
     }
 
-    /* =======================================================
-       PDF ERROR FALLBACK
-       ======================================================= */
+    function stopPdf(session) {
 
-    function pdfError(session,error) {
+      if (!session) return;
 
-      if (!isCurrent(session)) return;
+      if (session.frame !== null) {
+        cancelAnimationFrame(session.frame);
+      }
 
-      console.error('PDF preview:',error);
+      session.render?.cancel();
 
-      pdfCanvas.hidden = true;
+      if (session.task) {
+        session.task.destroy().catch(() => {});
+      }
 
-      pdfStatus.hidden = false;
-
-      pdfStatus.textContent =
-        'Preview unavailable. Please use “Open PDF in new tab”.';
-
-      pdfPrev.disabled = true;
-
-      pdfNext.disabled = true;
+      session.slots.forEach(clearCanvas);
 
     }
 
-    /* =======================================================
-       RENDER PDF PAGE
-       ======================================================= */
+    /* ===================================================
+       SCHEDULE AUTOMATIC PAGE RENDERING
+       =================================================== */
 
-    async function renderPdfPage(session,number) {
+    function schedulePdf(session) {
 
       if (
         !isCurrent(session) ||
-        !session.doc ||
+        session.frame !== null
+      ) return;
+
+      session.frame = requestAnimationFrame(() => {
+
+        session.frame = null;
+
+        scanPdf(session);
+
+      });
+
+    }
+
+    /* ===================================================
+       DETECT VISIBLE AND NEARBY PAGES
+       =================================================== */
+
+    function scanPdf(session) {
+
+      if (
+        !isCurrent(session) ||
+        !session.slots.length
+      ) return;
+
+      const root =
+        pdfViewer.getBoundingClientRect();
+
+      const center =
+        (root.top + root.bottom) / 2;
+
+      const buffer =
+        Math.max(root.height, 400);
+
+      const ranked = session.slots.map(slot => {
+
+        const rect =
+          slot.element.getBoundingClientRect();
+
+        const distance = Math.max(
+          root.top - rect.bottom,
+          rect.top - root.bottom,
+          0
+        );
+
+        const centerDistance = Math.abs(
+          (rect.top + rect.bottom) / 2 - center
+        );
+
+        return {
+          slot,
+          rect,
+          distance,
+          centerDistance
+        };
+
+      }).sort((a, b) =>
+
+        a.distance - b.distance ||
+        a.centerDistance - b.centerDistance
+
+      );
+
+      /* Automatically update the page indicator */
+
+      pdfPageNumber.textContent =
+
+        'Page ' +
+        ranked[0].slot.number +
+        ' of ' +
+        session.doc.numPages;
+
+      /*
+        Prefetch nearby pages automatically.
+
+        Limit retained canvases to reduce memory usage,
+        especially on iPhones and Android devices.
+      */
+
+      const visible = ranked.filter(
+        item => item.distance === 0
+      ).length;
+
+      const keep = ranked.filter(
+        item => item.distance <= buffer
+      ).slice(0, Math.max(6, visible));
+
+      const retained = new Set(
+        keep.map(item => item.slot)
+      );
+
+      session.slots.forEach(slot => {
+
+        if (!retained.has(slot)) {
+          clearCanvas(slot);
+        }
+
+      });
+
+      if (session.busy) return;
+
+      const next = keep.find(
+
+        ({slot, rect}) =>
+
+          !slot.failed &&
+
+          (
+            !slot.canvas ||
+            rect.width > slot.renderWidth * 1.25
+          )
+
+      );
+
+      if (next) {
+        renderPdfPage(session, next.slot);
+      }
+
+    }
+
+    /* ===================================================
+       RENDER INDIVIDUAL PDF PAGES
+       =================================================== */
+
+    async function renderPdfPage(session, slot) {
+
+      if (
+        !isCurrent(session) ||
         session.busy
       ) return;
 
       session.busy = true;
 
-      pdfPrev.disabled = true;
-
-      pdfNext.disabled = true;
-
-      pdfCanvas.hidden = true;
-
-      pdfStatus.hidden = false;
-
-      pdfStatus.textContent =
-        'Loading page ' + number + '…';
-
       let page;
+      let canvas;
 
       try {
 
-        page = await session.doc.getPage(number);
+        page =
+          await session.doc.getPage(slot.number);
 
         if (!isCurrent(session)) return;
 
-        /* Fit PDF page to available screen width */
+        const base =
+          page.getViewport({scale: 1});
 
-        const base = page.getViewport({
-          scale: 1
-        });
-
-        const padding =
-          parseFloat(getComputedStyle(pdfViewer).paddingLeft) +
-          parseFloat(getComputedStyle(pdfViewer).paddingRight);
+        slot.element.style.aspectRatio =
+          base.width + ' / ' + base.height;
 
         const width = Math.max(
           1,
-          pdfViewer.clientWidth - padding
+          slot.element.clientWidth
         );
 
         const viewport = page.getViewport({
@@ -1561,8 +1610,8 @@
         });
 
         /*
-          Limit canvas memory allocation, particularly
-          on mobile phones and high-DPI displays.
+          Preserve readability while limiting
+          canvas memory on mobile devices.
         */
 
         const dpr = Math.min(
@@ -1572,7 +1621,7 @@
           2,
 
           Math.sqrt(
-            3000000 /
+            2000000 /
             (viewport.width * viewport.height)
           ),
 
@@ -1582,14 +1631,20 @@
 
         );
 
-        /*
-          Render into a private canvas first so that
-          an interrupted render cannot overwrite a
-          subsequently opened PDF.
-        */
-
-        const canvas =
+        canvas =
           document.createElement('canvas');
+
+        canvas.className = 'pdf-page';
+
+        canvas.setAttribute(
+          'role',
+          'img'
+        );
+
+        canvas.setAttribute(
+          'aria-label',
+          'PDF page ' + slot.number
+        );
 
         canvas.width = Math.max(
 
@@ -1614,9 +1669,9 @@
           viewport,
 
           transform: [
-            dpr,0,
-            0,dpr,
-            0,0
+            dpr, 0,
+            0, dpr,
+            0, 0
           ]
 
         });
@@ -1625,69 +1680,148 @@
 
         if (!isCurrent(session)) return;
 
-        /* Display the rendered page */
+        clearCanvas(slot);
 
-        pdfCanvas.width = canvas.width;
+        slot.canvas = canvas;
 
-        pdfCanvas.height = canvas.height;
+        slot.renderWidth = width;
 
-        pdfCanvas.style.width =
-          viewport.width + 'px';
+        slot.element.append(canvas);
 
-        pdfCanvas
-          .getContext('2d')
-          .drawImage(canvas,0,0);
+        slot.placeholder.hidden = true;
 
-        /* Release temporary canvas memory */
-
-        canvas.width = 0;
-
-        canvas.height = 0;
-
-        session.page = number;
-
-        pdfViewer.scrollTop = 0;
-
-        pdfCanvas.hidden = false;
-
-        pdfStatus.hidden = true;
-
-        session.busy = false;
-
-        updatePdfControls(session);
+        canvas = null;
 
       } catch (error) {
 
-        session.busy = false;
+        if (isCurrent(session)) {
 
-        pdfError(session,error);
+          console.error(
+            'PDF page preview:',
+            error
+          );
+
+          slot.failed = true;
+
+          slot.placeholder.textContent =
+            'Page ' +
+            slot.number +
+            ' could not be displayed.';
+
+        }
 
       } finally {
 
+        if (canvas) {
+          canvas.width = canvas.height = 0;
+        }
+
         session.render = null;
 
+        session.busy = false;
+
         page?.cleanup?.();
+
+        schedulePdf(session);
 
       }
 
     }
 
-    /* =======================================================
-       OPEN PDF POPUP
-       ======================================================= */
+    /* ===================================================
+       PREPARE THE COMPLETE SCROLLABLE DOCUMENT
+       =================================================== */
+
+    async function preparePages(session) {
+
+      const firstPage =
+        await session.doc.getPage(1);
+
+      if (!isCurrent(session)) return;
+
+      const first =
+        firstPage.getViewport({scale: 1});
+
+      const fragment =
+        document.createDocumentFragment();
+
+      /*
+        Create a placeholder for every PDF page.
+
+        The document can then be scrolled continuously
+        while individual pages render automatically.
+      */
+
+      for (
+        let number = 1;
+        number <= session.doc.numPages;
+        number++
+      ) {
+
+        const element =
+          document.createElement('div');
+
+        element.className = 'pdf-sheet';
+
+        element.style.aspectRatio =
+          first.width + ' / ' + first.height;
+
+        const placeholder =
+          document.createElement('span');
+
+        placeholder.className =
+          'pdf-placeholder';
+
+        placeholder.textContent =
+          'Page ' + number;
+
+        element.append(placeholder);
+
+        fragment.append(element);
+
+        session.slots.push({
+
+          number,
+
+          element,
+
+          placeholder,
+
+          canvas: null,
+
+          renderWidth: 0,
+
+          failed: false
+
+        });
+
+      }
+
+      pdfPages.replaceChildren(fragment);
+
+      pdfStatus.hidden = true;
+
+      pdfViewer.scrollTop = 0;
+
+      schedulePdf(session);
+
+    }
+
+    /* ===================================================
+       OPEN LECTURE NOTES POPUP
+       =================================================== */
 
     document
       .querySelectorAll('[data-pdf-button]')
       .forEach(link => {
 
-        link.addEventListener('click',async event => {
+        link.addEventListener('click', async event => {
 
           /*
-            Preserve Ctrl-click, Cmd-click and
-            ordinary new-tab browser shortcuts.
+            Preserve browser shortcuts.
 
-            Older browsers without dialog support
-            will open the PDF directly.
+            Older browsers without popup support
+            will open the original PDF directly.
           */
 
           if (
@@ -1700,7 +1834,8 @@
 
           ) return;
 
-          const card = link.closest('.content-card');
+          const card =
+            link.closest('.content-card');
 
           pdfTrigger = link;
 
@@ -1710,25 +1845,23 @@
               .querySelector('h3')
               .textContent
               .trim()
-              .replace(/\s+/g,' ');
+              .replace(/\s+/g, ' ');
 
           document
             .getElementById('pdf-modal-meta')
             .textContent =
+
               card.querySelector('.lecture-speaker')
                 .textContent.trim() +
+
               ' · ' +
+
               card.querySelector('.lecture-affiliation')
                 .textContent.trim();
 
-          /* Always make the direct PDF link available */
+          /* Direct PDF link always remains available */
 
           pdfOpenLink.href = link.href;
-
-          /*
-            Open the modal before loading PDF.js.
-            This ensures immediate feedback on mobile.
-          */
 
           try {
 
@@ -1746,12 +1879,17 @@
             'abstract-modal-open'
           );
 
-          pdfCanvas.hidden = true;
+          stopPdf(pdfSession);
+
+          pdfPages.replaceChildren();
 
           pdfStatus.hidden = false;
 
           pdfStatus.textContent =
             'Loading lecture notes…';
+
+          pdfPageNumber.textContent =
+            'Loading…';
 
           pdfViewer.scrollTop = 0;
 
@@ -1763,19 +1901,20 @@
 
             render: null,
 
-            page: 1,
+            slots: [],
 
-            busy: false
+            busy: false,
+
+            frame: null
 
           };
 
           pdfSession = session;
 
-          updatePdfControls(session);
-
           try {
 
-            const lib = await loadPdfLibrary();
+            const lib =
+              await loadPdfLibrary();
 
             if (!isCurrent(session)) return;
 
@@ -1799,13 +1938,25 @@
 
             if (isCurrent(session)) {
 
-              await renderPdfPage(session,1);
+              await preparePages(session);
 
             }
 
           } catch (error) {
 
-            pdfError(session,error);
+            if (!isCurrent(session)) return;
+
+            console.error(
+              'PDF preview:',
+              error
+            );
+
+            pdfStatus.hidden = false;
+
+            pdfStatus.textContent =
+              'Preview unavailable. Please use “Open PDF in new tab”.';
+
+            pdfPageNumber.textContent = '';
 
           }
 
@@ -1813,63 +1964,51 @@
 
       });
 
-    /* =======================================================
-       PREVIOUS PAGE
-       ======================================================= */
+    /* ===================================================
+       CONTINUOUS SCROLLING EVENTS
+       =================================================== */
 
-    pdfPrev.addEventListener('click',() => {
+    pdfViewer.addEventListener(
 
-      const session = pdfSession;
+      'scroll',
 
-      if (
-        session?.doc &&
-        session.page > 1
-      ) {
+      () => schedulePdf(pdfSession),
 
-        renderPdfPage(
-          session,
-          session.page - 1
-        );
+      {passive: true}
 
-      }
+    );
 
-    });
+    window.addEventListener(
 
-    /* =======================================================
-       NEXT PAGE
-       ======================================================= */
+      'resize',
 
-    pdfNext.addEventListener('click',() => {
+      () => schedulePdf(pdfSession)
 
-      const session = pdfSession;
+    );
 
-      if (
-        session?.doc &&
-        session.page < session.doc.numPages
-      ) {
+    if (typeof ResizeObserver !== 'undefined') {
 
-        renderPdfPage(
-          session,
-          session.page + 1
-        );
+      new ResizeObserver(() => {
 
-      }
+        schedulePdf(pdfSession);
 
-    });
+      }).observe(pdfViewer);
 
-    /* =======================================================
-       CLOSE PDF POPUP
-       ======================================================= */
+    }
+
+    /* ===================================================
+       CLOSE PDF POPUP AND RELEASE RESOURCES
+       =================================================== */
 
     document
       .getElementById('pdf-close')
-      .addEventListener('click',() => {
+      .addEventListener('click', () => {
 
         pdfModal.close();
 
       });
 
-    pdfModal.addEventListener('click',event => {
+    pdfModal.addEventListener('click', event => {
 
       if (event.target === pdfModal) {
 
@@ -1879,34 +2018,17 @@
 
     });
 
-    /*
-      Cancel unfinished rendering, release PDF resources,
-      restore page scrolling, and return keyboard focus.
-    */
+    pdfModal.addEventListener('close', () => {
 
-    pdfModal.addEventListener('close',() => {
+      if (pdfModal.open) return;
 
       const session = pdfSession;
 
       pdfSession = null;
 
-      session?.render?.cancel();
+      stopPdf(session);
 
-      if (session?.task) {
-
-        session.task.destroy().catch(() => {});
-
-      }
-
-      pdfCanvas.width = 1;
-
-      pdfCanvas.height = 1;
-
-      pdfCanvas.hidden = true;
-
-      pdfPrev.disabled = true;
-
-      pdfNext.disabled = true;
+      pdfPages.replaceChildren();
 
       document.body.classList.remove(
         'abstract-modal-open'
